@@ -75,14 +75,14 @@ export default function ASARTLandingPage() {
       <motion.img
         src="/icons/mask.png"
         alt=""
-        className="absolute w-18 top-20 left-10 opacity-40 sm:w-12 lg:w-18"
+        className="absolute w-18 top-20 left-10 opacity-40 sm:w-12 lg:w-20"
         animate={{ y: [0, 20, 0], rotate: [0, 5, -5, 0] }}
         transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
       />
        <motion.img
         src="/icons/eye.png"
         alt=""
-        className="absolute w-18 top-90 left-[700px] opacity-40 sm:w-12 lg:w-18 sm:left-[200px] lg:left-[700px] sm:top-60 lg:totp-90"
+        className="absolute w-18 top-90 left-[700px] opacity-40 sm:w-12 lg:w-20 sm:left-[200px] lg:left-[700px] sm:top-60 lg:totp-90"
         animate={{ y: [0, 20, 0], rotate: [0, 5, -5, 0] }}
         transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
       />
@@ -101,7 +101,7 @@ export default function ASARTLandingPage() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6 }}
-              className="text-4xl font-extrabold tracking-tight text-gray-900 leading-tight sm:max-w-[70%] lg:max-w-0 sm:text-2xl lg:text-6xl"
+              className="text-4xl font-extrabold tracking-tight text-gray-900 leading-tight sm:max-w-[70%] lg:max-w-full sm:text-2xl lg:text-6xl"
             >
               Where Africa’s Next Generation of Creatives Take the Stage
             </motion.h1>
@@ -137,7 +137,7 @@ export default function ASARTLandingPage() {
               Join thousands of young artists shaping Africa’s creative future.
             </p>
 
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-1 gap-12 lg:grid-cols-2 sm:pl-[10px] lg:pl-0">
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-1 gap-12 lg:grid-cols-4 sm:pl-[10px] lg:pl-0">
               {stats.map((s) => (
                 <div
                   key={s.label}
@@ -319,7 +319,7 @@ export default function ASARTLandingPage() {
       <h3 className="text-2xl font-bold">ASART Festival 2026 — Key Dates</h3>
 
       {/* Timeline Grid */}
-      <div className="mt-8 grid sm:grid-cols-1 gap-6 lg:gid-cols-2">
+      <div className="mt-8 grid sm:grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Milestone 1 */}
         <motion.div
           variants={fadeInVariant}
@@ -390,7 +390,7 @@ export default function ASARTLandingPage() {
       {/* Button */}
       <div className="mt-6">
         <a
-          className="inline-flex items-center gap-3 bg-[#FBBF24] px-4 py-2 rounded-md font-semibold sm:text-sm lg:text-lg"
+          className="inline-flex items-center gap-3 bg-[#FBBF24] px-4 py-2 rounded-md font-semibold sm:text-sm lg:text-md"
           href="/"
         >
           📅 Add to Calendar / Pre-register
@@ -402,7 +402,7 @@ export default function ASARTLandingPage() {
           <div  className="container mx-auto px-6 sm:px-2 lg:px-12 text-center">
             <h3 className="text-2xl font-bold">What Creatives Are Saying</h3>
 
-            <div className="relative mt-10 h-40 sm:h-44 flex justify-center items-center sm:mt-[70px] sm:mb-[10px] lg:mt-0">
+            <div className="relative mt-10 h-40 sm:h-44 flex justify-center items-center sm:mt-[70px] sm:mb-[10px] lg:mt-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={index}
@@ -442,11 +442,11 @@ export default function ASARTLandingPage() {
 
         {/* FINAL CTA */}
         <section className="py-14">
-          <div className="container mx-auto px-6 sm:px-[10px] lg:px-12">
+          <div className="container mx-auto px-6 sm:px-[10px] lg:px-6">
             <div className="rounded-3xl bg-[#6B21A8] text-white p-10 shadow-xl text-center sm:p-2 lg:p-10">
               <h3 className="text-3xl font-bold">Be Part of Africa’s Creative Renaissance</h3>
               <p className="mt-4 max-w-2xl mx-auto">Whether you’re an artist ready to showcase your work or a sponsor eager to make an impact — ASART Festival 2026 is your stage. Let’s celebrate Africa’s creative future together.</p>
-              <div className="mt-6 flex flex-col sm:flex-col lg:flex-col justify-center gap-4">
+              <div className="mt-6 flex flex-col sm:flex-col lg:flex-row justify-center gap-4">
                 <a href="#submit" className="inline-flex items-center gap-3 bg-white text-[#6B21A8] px-6 py-3 rounded-2xl font-semibold">🎨 Register as an Artist</a>
                 <a href="#" className="inline-flex items-center gap-3 border-2 border-white text-white px-6 py-3 rounded-2xl font-semibold sm:px-2 lg:px-6">💌 Subscribe for Festival Updates</a>
               </div>
@@ -458,7 +458,7 @@ export default function ASARTLandingPage() {
         {/* FOOTER */}
         <footer className="bg-gray-50 border-t mt-8">
           <div className="container mx-auto px-6 lg:px-12 py-8">
-            <div className="grid sm:grid-cols-1 lg:sm-grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
               <div>
                 <div className="font-bold text-xl">ASART.ONLINE</div>
                 <div className="text-sm text-gray-600 mt-2">African Students Art Festival 2026</div>
