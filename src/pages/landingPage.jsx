@@ -1,130 +1,496 @@
-import Navbar from '../components/nav.jsx'
-import Footer from '../components/footer.jsx'
+import { motion, AnimatePresence  } from 'framer-motion'
+import NavBar from '../components/nav'
+import React, { useState, useEffect } from "react";
+import { section } from 'framer-motion/client';
 
-function LandingPage () {
-    return (
-        <>
-            <Navbar/>
-            <div className="header pt-[130px] pr-[100px] pb-[80px] pl-[80px] text-black bg-[#FDFBF4] sm:pr-[30px] sm:pl-[30px] lg:pr-[100px] lg:pl-[80px]" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
-                <div className='flex justify-between items-center sm:flex-col md:flex-col lg:flex-row'>
-                    <div>
-                        <h2 className="mb-2 w-[48%] text-[50px] text-[#0C394A] font-bold sm:w-full md:w-full lg:w-[48%] sm:text-[25px] md:text-[27px] lg:w-[40px]">Welcome to EasyGold Initiative for Mental Health</h2>
-                        <p className='w-[40%] text-[#3c3e41] text-bold text-[15px] mb-7 sm:mt-[15px] md:mt-[15px] lg:mt-0 sm:text-[13.5px] sm:w-[100%] md:w-[70%] lg:w-[70%]'>Empowering your journey to mental well-being</p>
-                        <div className='text-[12px] sm:mb-[30px] md:mb-[30px] lg:mb-0'>
-                            <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm mr-[20px] px-[10px] py-[8px] border text-white bg-[#E46924] rounded-md hover:bg-[#E46924]" type="button">Get started</button></a>
-                            <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[10px] py-[8px] border bg-white rounded-md hover:bg-gray-200" type="button">Learn more</button></a>
-                        </div>
-                    </div>
-                    <div className='ic w-[29%] sm:w-[60%] md:w-[60%] lg:w-[29%]'>
-                        <img src="/Images/Group (1).png" className='' alt="" />
-                    </div>
-                </div>  
+// ASART Landing Page - Single-file React component
+// Usage notes (put in your project root):
+// 1. Install dependencies: npm i framer-motion
+// 2. Tailwind must be configured in your project.
+// 3. Add fonts (Poppins, Inter) in your index.html or tailwind config.
+
+const stats = [
+  { label: 'African Countries', value: '20+' },
+  { label: 'Student Creatives', value: '10,000+' },
+  { label: 'Award Categories', value: '6' },
+  { label: 'Shared Vision', value: 'Empower Africa' },
+]
+
+// const testimonials = [
+//   { quote: 'asart.online gave me visibility and helped me sell my first painting online.', author: 'Tari B., University of Lagos' },
+//   { quote: "It's more than a festival — it’s a movement for Africa’s creative youth.", author: 'Nana A., University of Ghana' },
+//   { quote: 'Being part of ASART Festival opened doors to collaborations and sponsorships.', author: 'Fatou S., University of Dakar' },
+// ]
+const testimonials = [
+  {
+    quote:
+      "The ASART Festival gave me confidence to share my work with the world. It’s an amazing platform for students!",
+    author: "Amara E.",
+    image: "/Images/amara.png",
+  },
+  {
+    quote:
+      "I met so many talented creatives across Africa. The exposure and feedback were beyond what I expected.",
+    author: "David O.",
+    image: "/Images/david.png",
+  },
+  {
+    quote:
+      "This event is proof that creativity can connect people across borders and disciplines.",
+    author: "Zainab K.",
+    image: "/Images/zainab.png",
+  },
+  {
+    quote:
+      "It’s more than a festival — it’s a movement that inspires young artists to think globally.",
+    author: "Chinedu L.",
+    image: "/Images/chinedu.png",
+  },
+];
+
+const fadeInVariant = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+export default function ASARTLandingPage() {  
+  const [index, setIndex] = useState(0);
+  const current = testimonials[index];
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <section>
+        <div className="font-sans text-gray-800 antialiased">
+          <NavBar />
+      <main className="min-h-screen">
+        {/* HERO */}
+      <section className="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-white via-purple-50 to-white">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 -z-10 animate-gradient-move bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-[#6B21A8] via-[#C4B5FD] to-transparent opacity-20" />
+
+      {/* Floating icons */}
+      <motion.img
+        src="/icons/mask.png"
+        alt=""
+        className="absolute w-18 top-20 left-10 opacity-40 sm:w-12 lg:w-18"
+        animate={{ y: [0, 20, 0], rotate: [0, 5, -5, 0] }}
+        transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+      />
+       <motion.img
+        src="/icons/eye.png"
+        alt=""
+        className="absolute w-18 top-90 left-[700px] opacity-40 sm:w-12 lg:w-18 sm:left-[200px] lg:left-[700px] sm:top-60 lg:totp-90"
+        animate={{ y: [0, 20, 0], rotate: [0, 5, -5, 0] }}
+        transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+      />
+      {/* <motion.img
+        src="/icons/paint.png"
+        alt=""
+        className="absolute w-22 bottom-20 right-10 opacity-40"
+        animate={{ y: [0, -15, 0], rotate: [0, -5, 5, 0] }}
+        transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
+      /> */}
+
+      <div className="container mx-auto px-6 sm:px-[0px] lg:px-12 py-20 lg:py-28">
+        <div className="grid lg:grid-cols-2 gap-12 items-center w-[160%]">
+          <div>
+            <motion.h1
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="text-4xl font-extrabold tracking-tight text-gray-900 leading-tight sm:max-w-[70%] lg:max-w-0 sm:text-2xl lg:text-6xl"
+            >
+              Where Africa’s Next Generation of Creatives Take the Stage
+            </motion.h1>
+
+            <motion.p
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.12, duration: 0.5 }}
+              className="mt-6 text-lg sm:text-[14px] lg:text-lg text-gray-700 max-w-2xl sm:max-w-[70%] lg:max-w-2xl"
+            >
+              The African Students Art (ASART) Festival 2026 — a Pan-African
+              celebration of Africa’s vibrant student creativity, talent and
+              cultural expression. Showcase your art. Connect with peers. Compete
+              for recognition across the continent.
+            </motion.p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#submit"
+                className="inline-flex items-center gap-3 bg-[#6B21A8] hover:bg-[#5a1990] text-white px-5 py-3 rounded-2xl font-semibold shadow-lg"
+              >
+                🎨 Submit Your Artwork
+              </a>
+              <a
+                href="#partners"
+                className="inline-flex items-center gap-3 border-2 border-[#6B21A8] text-[#6B21A8] px-5 py-3 rounded-2xl font-semibold hover:bg-[#6B21A8] hover:text-white transition-all"
+              >
+                🤝 Become a Partner
+              </a>
             </div>
-            <section id="" className='ab mt-[10px] bg-[#FDFBF5] py-10 sm:p-[25px] md:p-[25px] lg:py-12 lg:px-[80px] px-[30px]'  data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
-                <div className="grid grid-cols-2 gap-4 mt-5 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 place-items-center">
-                    <div className="flex justify-center items-center">
-                        <img src="/Images/Group (2).png" className='w-[55%] sm:w-[60%] md:w-[60%] lg:w-[55%]' alt="" />
-                    </div>
-                    <div className="mt-[30px]">
-                        <h1 className='mb-[20px] text-[27px] text-[#0C394A] font-bold'>About Us</h1>
-                        <p className='text-[#0C394A] w-[95%] text-[13px] sm:text-[14px] md:text-[15px] lg:text-[13.5px]'>Easygold Initiative for Mental Health was conceived as a response to the growing global mental health crisis. Recognizing the need for a holistic approach to mental health, the initiative’s primary objectives are: to increase awareness and understanding of mental health issues to reduce stigma and discrimination and offer easy access to resources, tools, and information for individuals seeking help or support.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[10px] py-[8px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">View more</button></a>
-                    </div>
+
+            <p className="mt-4 text-sm text-gray-600 sm:w-[70%] lg:w-full">
+              Join thousands of young artists shaping Africa’s creative future.
+            </p>
+
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-1 gap-12 lg:grid-cols-2 sm:pl-[10px] lg:pl-0">
+              {stats.map((s) => (
+                <div
+                  key={s.label}
+                  className="bg-white/80 rounded-lg p-4 w-[120%] shadow-sm flex flex-col sm:w-[60%] lg:w-[120%] "
+                >
+                  <div className="text-2xl font-bold">{s.value}</div>
+                  <div className="text-xs text-gray-500 mt-1">{s.label}</div>
                 </div>
-            </section>
-            <section className='clip mt-[10px] bg-[#FDFBF5] p-20 sm:p-[25px] md:p-[25px] lg:p-20'  data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
-                <div className=''>
-                    <h1 className='mb-2 text-center text-[50px] text-[#0C394A] sm:text-[17px] md:text-[30px] font-bold'>Here's preview of our programs</h1>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        {/* ABOUT */}
+        <section className="container mx-auto px-6 sm:px-2 lg:px-12 py-16">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="flex justify-center">
+              <img className='rounded-lg shadow-lg' src="/Images/art3.png" alt="" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold sm:text-2xl lg:text-3xl">Empowering Young Creatives Across Africa</h2>
+              <p className="mt-4 text-gray-700 leading-relaxed sm:text-sm lg:text-lg">ASART Festival 2026 is a platform celebrating the brilliance, diversity and innovation of Africa’s student creatives. From visual arts and photography to digital design and performance, the festival provides a space for students across the continent to tell their stories, showcase their work and gain global exposure.</p>
+
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                {stats.map((s) => (
+                  <div key={s.label} className="bg-[#6B21A8] text-white p-4 rounded-lg shadow-sm hover:bg-[#6B21D5]">
+                    <div className="text-lg font-bold">{s.value}</div>
+                    <div className="text-xs opacity-90 mt-1">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 bg-yellow-100 border-l-4 border-yellow-300 p-4 rounded">
+                <div className="font-semibold">Mission:</div>
+                <div className="text-sm mt-1">To empower African student artists through exposure, digital inclusion and opportunities for career growth and creative recognition.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* HIGHLIGHTS */}
+        <section className="bg-white/60 py-12">
+          <div className="container mx-auto px-6 lg:px-12">
+            <h3 className="text-2xl font-bold">What to Expect at ASART Festival 2026</h3>
+            <p className="mt-2 text-gray-600 max-w-2xl">From immersive virtual galleries to mentorship, awards and an art marketplace — here’s what the festival offers.</p>
+
+            <div className="mt-8 grid lg:grid-cols-3 gap-6">
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Virtual.png" alt="" />
+                  <div className="text-lg font-semibold">Virtual Art Showcase</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Step into immersive online galleries where students display their creative works to a continental audience.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Creative.png" alt="" />
+                  <div className="text-lg font-semibold">Creative Awards</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Compete in multiple award categories judged by leading African creatives and industry experts.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Mentorships.png" alt="" />
+                  <div className="text-lg font-semibold">Masterclasses & Mentorships</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Learn from top artists, curators and creative entrepreneurs through virtual workshops.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Marketplace.png" alt="" />
+                  <div className="text-lg font-semibold">Art Marketplace</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Monetize your talent — sell physical or digital artwork directly to buyers and collectors.</div>
+                </motion.div>
+                 <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Cultural.png" alt="" />
+                  <div className="text-lg font-semibold">Cultural Exchange</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Collaborate with peers across Africa, celebrate diverse traditions and build lasting creative relationships.</div>
+                </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* SUBMIT */}
+        <section id="submit" className="container mx-auto px-6 sm:px-[5px] lg:px-12 py-14">
+          <div className="rounded-2xl bg-gradient-to-r from-[#6B21A8] to-[#8B5CF6] text-white p-10 shadow-xl sm:p-4 lg:p-10">
+            <div className="grid lg:grid-cols-2 gap-6 items-center">
+              <div>
+                <h3 className="text-3xl font-bold sm:text-2xl lg:text-3xl">Showcase Your Art. Share Your Story. Be Discovered.</h3>
+                <p className="mt-4 text-sm opacity-90">Are you a student artist, designer or performer between ages 16 and 35? This is your chance to shine on a Pan-African stage. Submit your best work and gain visibility, mentorship and awards that can launch your career.</p>
+                <div className="mt-6 flex gap-4 sm:flex-col lg:flex-row">
+                  <a href="/submit" className="inline-flex items-center gap-3 bg-white text-[#6B21A8] px-[10px] py-[10px] rounded-2xl font-semibold">🎨 Submit Your Artwork Now</a>
+                  <div className="text-xs opacity-90 self-end mt-2">Entry submission opens April 2026.</div>
                 </div>
-                <div className="flex justify-center sm:flex-col md:flex-col lg:flex-row">
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px] mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 73.png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Personalized Therapy Sessions</h1>
-                        <p className='text-[12px] w-[90%]'>One-on-one virtual therapy sessions with licensed mental health professionals.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[8px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
-                    </div>
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px]  mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 75.png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Self-Help Resource Library</h1>
-                        <p className='text-[12px] w-[90%]'>A comprehensive collection of digital resources, including articles, videos, and interactive tools.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[7px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
-                    </div>
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px] mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 73 (2).png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Support Groups</h1>
-                        <p className='text-[12px] w-[90%]'>Virtual support groups for individuals facing similar mental health challenges.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[7px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
-                    </div>
+              </div>
+
+              <div className="bg-white/10 p-4 rounded-lg">
+                <div className="text-sm">Quick entry checklist</div>
+                <ul className="mt-3 text-sm space-y-2 opacity-95">
+                  <li>• Student status (16–35 years)</li>
+                  <li>• High-res images or digital files</li>
+                  <li>• Short artist statement</li>
+                  <li>• Category selection</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PARTNERS */}
+        <section id="partner" className="container mx-auto px-6 sm:px-2 lg:px-12 py-14">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-3xl font-bold">Empower the Next Generation of African Creatives</h3>
+              <p className="mt-4 text-gray-700">ASART Festival 2026 welcomes forward-thinking organizations, brands and institutions that share our vision for a thriving creative Africa. As a sponsor or partner, your brand gains authentic engagement, meaningful visibility and access to Africa’s most promising young creators.</p>
+
+              <ul className="mt-4 space-y-2 text-sm">
+                <li>• Brand visibility across festival streams and digital galleries</li>
+                <li>• Direct engagement with student talents and universities</li>
+                <li>• Impact-driven partnership reports and creative analytics</li>
+              </ul>
+
+              <div className="mt-6">
+                <a href="/sponsor" className="inline-flex items-center gap-3 border-2 border-[#6B21A8] text-[#6B21A8] px-5 py-3 rounded-2xl font-semibold hover:bg-[#6B21A8] hover:text-white transition">🤝 Become a Sponsor</a>
+              </div>
+            </div>
+
+            <div>
+              <div className="rounded-lg bg-gray-50 p-6 shadow">
+                <div className="text-sm font-semibold mb-3">Trusted by (placeholder)</div>
+                <div className="grid grid-cols-3 gap-4 opacity-80">
+                    <img className='shadow-md rounded-lg' src="/icons/v logo.png" alt="" />
+                    <img className='shadow-md rounded-lg' src="/icons/asart.png" alt="" />
+                    <img className='shadow-md rounded-lg' src="/icons/paystack.png" alt="" />
                 </div>
-                <div className="flex justify-center mt-[20px] sm:flex-col md:flex-col lg:flex-row">
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px] mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 73 (3).png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Mindfulness and Wellness Programs</h1>
-                        <p className='text-[12px] w-[90%]'>Programs focused on mindfulness, meditation, and overall well-being.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[7px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* AWARDS */}
+        <section className="bg-white/60 py-12">
+          <div className="container mx-auto px-6 lg:px-12">
+            <h3 className="text-2xl font-bold">Celebrating Creativity in All Forms</h3>
+            <p className="mt-2 text-gray-600 max-w-2xl">Each category honors authenticity, creativity and cultural depth.</p>
+
+            <div className="mt-6 grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/art pre.png" alt="" />
+                  <div className="text-lg font-semibold sm:text-center lg:text-left">Visual Arts Excellence</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Celebrating mastery in painting, drawing, sculpture, and mixed media that reflect creativity, technique, and a powerful visual message.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/photography.png" alt="" />
+                  <div className="text-lg font-semibold sm:text-center lg:text-left">Photography & Digital Imaging</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Honoring striking compositions that capture emotion, perspective, and storytelling through the lens or digital design.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/performance.png" alt="" />
+                  <div className="text-lg font-semibold sm:text-center lg:text-left">Performance & Expression</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Recognizing captivating stage performances, dance, spoken word, and dramatic art that move audiences through authentic emotion.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/heritage.png" alt="" />
+                  <div className="text-lg font-semibold sm:text-center lg:text-left">Cultural Heritage Interpretation</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Showcasing creative works that preserve, reinterpret, and celebrate African traditions, values, and ancestral narratives through modern art forms.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/innovation.png" alt="" />
+                  <div className="text-lg font-semibold">Creative Innovation</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Highlighting groundbreaking ideas that merge art, technology, and design to solve real-world challenges and inspire new perspectives.</div>
+                </motion.div>
+                <motion.div whileHover={{ y: -6 }} className="p-6 rounded-2xl border shadow-sm bg-white flex justify-center items-center flex-col">
+                  <img  className="w-[15%]" src="/icons/Campus.png" alt="" />
+                  <div className="text-lg font-semibold sm:text-center lg:text-left">Campus Art Influencer of the Year</div>
+                  <div className="mt-3 text-sm text-gray-600 text-center">Rewarding dynamic student creators who use their artistic voice and online presence to shape trends, inspire peers, and amplify campus creativity.</div>
+                </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* TIMELINE */}
+        <section className="container mx-auto px-6 sm:px-2 lg:px-12 py-14">
+      <h3 className="text-2xl font-bold">ASART Festival 2026 — Key Dates</h3>
+
+      {/* Timeline Grid */}
+      <div className="mt-8 grid sm:grid-cols-1 gap-6 lg:gid-cols-2">
+        {/* Milestone 1 */}
+        <motion.div
+          variants={fadeInVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="p-6 rounded-2xl border bg-white"
+        >
+          <img className="w-[7%]" src="/icons/call.png" alt="" />
+          <div className="font-semibold mt-2">Call for Submissions</div>
+          <div className="text-sm text-gray-600 mt-2">
+            Artists register and upload their works
+          </div>
+          <div className="mt-3 text-xs font-mono text-gray-500">
+            Apr – Jun 2026
+          </div>
+        </motion.div>
+
+        {/* Milestone 2 */}
+        <motion.div
+          variants={fadeInVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="p-6 rounded-2xl border bg-white"
+        >
+          <img className="w-[9%]" src="/icons/Voting.png" alt="" />
+          <div className="font-semibold mt-2">Public Voting</div>
+          <div className="text-sm text-gray-600 mt-2">
+            Audience engagement and People's Choice voting
+          </div>
+          <div className="mt-3 text-xs font-mono text-gray-500">Jul 2026</div>
+        </motion.div>
+
+        {/* Milestone 3 */}
+        <motion.div
+          variants={fadeInVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="p-6 rounded-2xl border bg-white"
+        >
+          <img className="w-[8%]" src="/icons/Review.png" alt="" />
+          <div className="font-semibold mt-2">Jury Review</div>
+          <div className="text-sm text-gray-600 mt-2">
+            Expert panel evaluates shortlisted entries
+          </div>
+          <div className="mt-3 text-xs font-mono text-gray-500">Aug 2026</div>
+        </motion.div>
+
+        {/* Milestone 4 */}
+        <motion.div
+          variants={fadeInVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="p-6 rounded-2xl border bg-white"
+        >
+          <img className="w-[8%]" src="/icons/Festival.png" alt="" />
+          <div className="font-semibold mt-2">Festival Week</div>
+          <div className="text-sm text-gray-600 mt-2">
+            Live online exhibitions, workshops, and awards
+          </div>
+          <div className="mt-3 text-xs font-mono text-gray-500">Sept 2026</div>
+        </motion.div>
+      </div>
+
+      {/* Button */}
+      <div className="mt-6">
+        <a
+          className="inline-flex items-center gap-3 bg-[#FBBF24] px-4 py-2 rounded-md font-semibold sm:text-sm lg:text-lg"
+          href="/"
+        >
+          📅 Add to Calendar / Pre-register
+        </a>
+      </div>
+    </section>
+        {/* TESTIMONIALS */}
+         <section id='testimony' className="bg-gradient-to-br from-purple-50 to-white py-16">
+          <div  className="container mx-auto px-6 sm:px-2 lg:px-12 text-center">
+            <h3 className="text-2xl font-bold">What Creatives Are Saying</h3>
+
+            <div className="relative mt-10 h-40 sm:h-44 flex justify-center items-center sm:mt-[70px] sm:mb-[10px] lg:mt-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.8, ease: "easeInOut" }}
+                  className="max-w-xl mx-auto bg-gray-200 px-[20px] py-[20px] rounded-lg shadow-md"
+                >
+                  {current.image && (
+                    <div className="flex justify-center mb-4">
+                      <img
+                        src={current.image}
+                        alt={current.author}
+                        className="w-14 h-14 rounded-full object-cover border-2 border-purple-200 shadow-sm"
+                      />
                     </div>
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px]  mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 79.png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Crisis Support Services</h1>
-                        <p className='text-[12px] w-[90%]'>Immediate assistance for individuals in mental health crises.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[8px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
-                    </div>
-                    <div className='shadow-md text-center bg-[#FDFBF5] rounded-md flex justify-center items-center flex-col py-[10px] w-[25%] mt-[20px] mr-[50px] hover:shadow-lg sm:w-full md:w-full lg:w-[25%]'>
-                        <img className='w-[12%]' src="/icons/Frame 73 (4).png" alt="" />
-                        <h1 className='text-[#0C394A] text-[16px] my-[20px] w-[70%]'>Educational Workshops and Webinars</h1>
-                        <p className='text-[12px] w-[90%]'>Regular workshops and webinars on various mental health topics.</p>
-                        <a href="/" target="_blank" rel="noopener noreferrer"><button  className="shadow-sm px-[25px] py-[8px] border bg-white rounded-md hover:bg-gray-200 text-[12px] mt-[20px]" type="button">More</button></a>
-                    </div>
+                  )}
+                  <p className="text-gray-700 text-base italic leading-relaxed">
+                    “{current.quote}”
+                  </p>
+                  <div className="mt-3 text-sm font-semibold text-gray-600">
+                    — {current.author}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <a
+              href="/stories"
+              className="mt-8 inline-flex items-center gap-2 text-purple-700 font-semibold hover:underline"
+            >
+              See More Stories →
+            </a>
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section className="py-14">
+          <div className="container mx-auto px-6 sm:px-[10px] lg:px-12">
+            <div className="rounded-3xl bg-[#6B21A8] text-white p-10 shadow-xl text-center sm:p-2 lg:p-10">
+              <h3 className="text-3xl font-bold">Be Part of Africa’s Creative Renaissance</h3>
+              <p className="mt-4 max-w-2xl mx-auto">Whether you’re an artist ready to showcase your work or a sponsor eager to make an impact — ASART Festival 2026 is your stage. Let’s celebrate Africa’s creative future together.</p>
+              <div className="mt-6 flex flex-col sm:flex-col lg:flex-col justify-center gap-4">
+                <a href="#submit" className="inline-flex items-center gap-3 bg-white text-[#6B21A8] px-6 py-3 rounded-2xl font-semibold">🎨 Register as an Artist</a>
+                <a href="#" className="inline-flex items-center gap-3 border-2 border-white text-white px-6 py-3 rounded-2xl font-semibold sm:px-2 lg:px-6">💌 Subscribe for Festival Updates</a>
+              </div>
+              <div className="mt-6 opacity-80">#ASARTFESTIVAL2026 • #CelebrateAfricanCreativity</div>
+            </div>
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="bg-gray-50 border-t mt-8">
+          <div className="container mx-auto px-6 lg:px-12 py-8">
+            <div className="grid sm:grid-cols-1 lg:sm-grid-cols-3 gap-6">
+              <div>
+                <div className="font-bold text-xl">ASART.ONLINE</div>
+                <div className="text-sm text-gray-600 mt-2">African Students Art Festival 2026</div>
+              </div>
+
+              <div>
+                <div className="font-semibold">Quick Links</div>
+                <ul className="mt-3 text-sm space-y-2 text-gray-600">
+                  <li><a href="#about" className="hover:underline">About</a></li>
+                  <li><a href="#awards" className="hover:underline">Awards</a></li>
+                  <li><a href="#submit" className="hover:underline">Submissions</a></li>
+                  <li><a href="#partners" className="hover:underline">Sponsors</a></li>
+                  <li><a href="/contact" className="hover:underline">Contact</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-semibold">Contact</div>
+                <div className="text-sm text-gray-600 mt-3">📩 hello@asart.online</div>
+                <div className="mt-4 flex gap-3 text-gray-600">
+                    <img className='w-8 h-8' src="/icons/ig.png" alt="" />
+                    <img className='w-8 h-8' src="/icons/yt.png" alt="" />
+                    <img className='w-6 h-6 mt-[5px]' src="/icons/x.png" alt="" />
                 </div>
-            </section>
-            <section className='clipmt-[10px] bg-[#FDFBF5] p-20 sm:p-[25px] md:p-[25px] lg:p-20'  data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
-                <div className='flex justify-center'>
-                    <h1 className='w-[50%] mb-2 text-center text-[50px] text-[#0C394A] sm:text-[20px] md:text-[25px] lg:w-text-[30px] font-bold sm:w-[80%] md:w-[80%] lg:w-[50%]'>Insights, Tips, and Stories for Better Mental Health</h1>
-                </div>
-                <div className='flex justify-center'>
-                    <p className='flex justify-center text-center text-[15px] w-[65%] sm:w-[97%] md:w-[97%] lg:w-[65%]'>Stay informed and inspired with our latest articles and updates. Our blog features expert advice, personal stories, and practical tips to support your mental well-being.</p>
-                </div>
-                <div className='grid grid-cols-3 gap-2 mt-[40px] place-items-center sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3'>
-                    <div className='shadow-md rounded-md w-[80%] sm:mb-[20px] md:mb-[20px] lg:mb-0'>
-                        <img className='' src="/Images/Rectangle 3966 (1).png" alt="" />
-                        <div className='px-[20px]'>
-                            <h2 className='mt-[10px] my-[20px] w-[80%] sm:w-full md:w-full lg:w-[80%] sm:my-[10px] md:my-[10px] lg:my-[20px]'>Five Effective Strategies for Managing Anxiety</h2>
-                            <i className='text-[#BFC6CA] text-[13px]'>August 5, 2023</i>
-                            <p className='text-[14px] mt-[30px] sm:mt-[10px] md:mt-[10px] lg:mt-[30px]'>Discover practical techniques to help manage and reduce anxiety in your daily life. Learn how mindfulness, exercise, and professional support can make a difference.</p>
-                        </div>
-                        <div className='flex pl-[20px] my-[20px]'>
-                            <p className='text-[13px]  text-[#A184CF]'>Read More</p>
-                            <img className='w-[4%] object-contain ml-[5px]' src="/icons/Arrow_right.png" alt="" />
-                        </div>
-                    </div>
-                    <div className='shadow-md rounded-md w-[80%] sm:mb-[20px] md:mb-[20px] lg:mb-0'>
-                        <img className='' src="/Images/Rectangle 3966.png" alt="" />
-                        <div className='px-[20px]'>
-                            <h2 className='mt-[10px] my-[20px] w-[80%] sm:w-full md:w-full lg:w-[80%] sm:my-[10px] md:my-[10px] lg:my-[20px]'>The Power of Community in Mental Health</h2>
-                            <i className='text-[#BFC6CA] text-[13px]'>July 25, 2024</i>
-                            <p className='text-[14px] mt-[30px] sm:mt-[10px] md:mt-[10px] lg:mt-[30px]'>Explore how connecting with others can enhance your mental well-being. Understand the benefits of support groups and community engagement in your journey to better mental health.</p>  
-                        </div>
-                        <div className='flex pl-[20px] my-[20px]'>
-                            <p className='text-[13px] text-[#A184CF]'>Read More</p>
-                            <img className='w-[4%] object-contain ml-[5px]' src="/icons/Arrow_right.png" alt="" />
-                        </div>
-                    </div>
-                    <div className='shadow-md rounded-md w-[80%]'>
-                        <img className='' src="/Images/Rectangle 3966 (2).png" alt="" />
-                        <div className='px-[20px]'>
-                            <h2 className='mt-[10px] my-[20px] w-[80%] sm:w-full md:w-full lg:w-[80%] sm:my-[10px] md:my-[10px] lg:my-[20px]'>How to Create a Healthy Work-Life Balance</h2>
-                            <i className='text-[#BFC6CA] text-[13px]'>Published: August 1, 2024</i>
-                            <p className='text-[14px] mt-[30px] sm:mt-[10px] md:mt-[10px] lg:mt-[30px]'>Find out how to balance your professional and personal responsibilities. Tips and strategies for setting boundaries, managing stress, and finding time to rest & care.</p> 
-                        </div>
-                         <div className='flex pl-[20px] my-[20px]'>
-                            <p className='text-[13px]  text-[#A184CF]'>Read More</p>
-                            <img className='w-[4%] object-contain ml-[5px]' src="/icons/Arrow_right.png" alt="" />
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <Footer/>
-        </>
-    )
+              </div>
+            </div>
+
+            <div className="mt-6 text-xs text-gray-500">© 2025 African Students Art Network. All Rights Reserved.</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+    </section>
+  )
 }
-export default LandingPage
